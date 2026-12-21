@@ -95,3 +95,6 @@ bash Build.command
 ### 플랫폼 확장
 - [ ] Windows 이식 준비
 - [ ] Android·iPhone 이식 (희망 사항, 기술 검토 전)
+
+### plus
+- [ ] 앱아이콘을 dock이아닌 상단으로 이전
