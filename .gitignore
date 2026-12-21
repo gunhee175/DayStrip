@@ -1,0 +1,6 @@
+.DS_Store
+DayStrip.app/
+dist/
+# local source materials (copies live in docs/)
+/*.png
+/*.svg

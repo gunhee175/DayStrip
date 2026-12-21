@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3547"/><stop offset="1" stop-color="#121720"/></linearGradient>
+  <clipPath id="c"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#bg)"/>
+    <!-- window area -->
+    <rect x="504" y="196" width="480" height="632" rx="44" fill="#e9edf3"/>
+    <circle cx="572" cy="262" r="22" fill="#ff6058"/><circle cx="640" cy="262" r="22" fill="#ffbe30"/><circle cx="708" cy="262" r="22" fill="#31c84a"/>
+    <!-- day strip -->
+    <g stroke="#56647c" stroke-width="8" stroke-linecap="round">
+      <path d="M168 236H440M168 384H440M168 532H440M168 680H440M168 828H440"/>
+    </g>
+    <rect x="200" y="264" width="240" height="160" rx="30" fill="#4f93e0"/>
+    <rect x="200" y="452" width="240" height="100" rx="30" fill="#45b39d"/>
+    <rect x="200" y="660" width="240" height="140" rx="30" fill="#9d86d4"/>
+    <path d="M168 608H456" stroke="#fa625b" stroke-width="22" stroke-linecap="round"/>
+    <circle cx="170" cy="608" r="32" fill="#fa625b"/>
+  </g>
+</svg>

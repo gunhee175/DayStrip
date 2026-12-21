@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>DayStrip</string>
+	<key>CFBundleExecutable</key>
+	<string>DayStrip</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>local.daystrip.calendar</string>
+	<key>CFBundleName</key>
+	<string>DayStrip</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.1</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>12.0</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>오늘 일정을 읽고 시간표에 표시하기 위해 접근합니다. 캘린더를 수정하거나 전송하지 않습니다.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>오늘 일정을 표시하기 위해 캘린더에 접근합니다. 일정을 수정하거나 전송하지 않습니다.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+</dict>
+</plist>
