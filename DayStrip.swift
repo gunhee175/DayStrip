@@ -6,6 +6,23 @@ private let muted = NSColor(calibratedRed: 0.54, green: 0.60, blue: 0.68, alpha:
 private let surface = NSColor(calibratedRed: 0.075, green: 0.095, blue: 0.13, alpha: 1)
 private let accent = NSColor(calibratedRed: 1, green: 0.37, blue: 0.33, alpha: 1)
 
+// Monochrome menu bar logo: time blocks and the current-time line from the app icon.
+// Drawn in code so it stays sharp at any scale; as a template image macOS tints it for the menu bar.
+private func menuBarIcon() -> NSImage {
+    let image = NSImage(size: NSSize(width: 18, height: 18), flipped: true) { _ in
+        NSColor.black.setFill()
+        for r in [NSRect(x: 5, y: 1.5, width: 11, height: 4.5), NSRect(x: 5, y: 7, width: 11, height: 2.5), NSRect(x: 5, y: 13.5, width: 11, height: 3)] {
+            NSBezierPath(roundedRect: r, xRadius: 1, yRadius: 1).fill()
+        }
+        NSBezierPath(roundedRect: NSRect(x: 2, y: 10.75, width: 15, height: 1.5), xRadius: 0.75, yRadius: 0.75).fill()
+        NSBezierPath(ovalIn: NSRect(x: 0.75, y: 9.5, width: 4, height: 4)).fill()
+        return true
+    }
+    image.isTemplate = true
+    image.accessibilityDescription = "DayStrip"
+    return image
+}
+
 final class StripWindow: NSWindow {
     override var canBecomeKey: Bool { true }
     override var canBecomeMain: Bool { true }
@@ -191,6 +208,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var selectedCalendarID: String? = UserDefaults.standard.string(forKey: "calendarID")
     private var width: CGFloat = 112
     private var sideLeft = true
+    private var showInDock = UserDefaults.standard.object(forKey: "showInDock") as? Bool ?? true
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let saved = UserDefaults.standard.double(forKey: "stripWidth")
@@ -211,10 +229,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         view.autoresizingMask = [.width, .height]
         view.menuProvider = { [weak self] in self?.makeMenu() ?? NSMenu() }
         installMenus()
+        applyDockVisibility()
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
         status = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        status.button?.image = NSImage(systemSymbolName: "calendar", accessibilityDescription: "DayStrip")
+        status.button?.image = menuBarIcon()
         status.button?.target = self
         status.button?.action = #selector(showMenu)
         observer = NotificationCenter.default.addObserver(forName: .EKEventStoreChanged, object: nil, queue: .main) { [weak self] _ in self?.reload() }
@@ -266,6 +285,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let floatingItem = command("항상 위에 표시", #selector(toggleFloating))
         floatingItem.state = floating ? .on : .off
         menu.addItem(floatingItem)
+        let dockItem = command("Dock에 아이콘 표시", #selector(toggleDockIcon))
+        dockItem.state = showInDock ? .on : .off
+        menu.addItem(dockItem)
         menu.addItem(.separator())
         let calendars = NSMenu()
         let all = command("모든 동기화된 캘린더", #selector(selectCalendar(_:)))
@@ -298,6 +320,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
     @objc private func toggleFloating() {
         floating.toggle(); window.level = floating ? .floating : .normal; window.orderFront(nil)
+    }
+    private func applyDockVisibility() {
+        NSApp.setActivationPolicy(showInDock ? .regular : .accessory)
+    }
+    @objc private func toggleDockIcon() {
+        showInDock.toggle(); UserDefaults.standard.set(showInDock, forKey: "showInDock")
+        applyDockVisibility()
+        // Changing the policy can drop focus, so bring the strip forward again.
+        DispatchQueue.main.async { [weak self] in self?.showWindow() }
     }
     private func position() {
         guard let screen = window.screen ?? NSScreen.main else { return }
@@ -360,6 +391,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
 let app = NSApplication.shared
 let delegate = AppDelegate()
-app.setActivationPolicy(.regular)
+app.setActivationPolicy(.accessory)
 app.delegate = delegate
 app.run()
